@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joshua Betting Tips</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+}
+
+/* HEADER */
+header {
+    background: #1e293b;
+    padding: 15px;
+}
+
+nav a {
+    display: block;
+    padding: 15px;
+    color: white;
+    text-decoration: none;
+    border-bottom: 1px solid #334155;
+}
+
+.vip-btn {
+    background: linear-gradient(to right, orange, red);
+    padding: 15px;
+    border-radius: 30px;
+    margin: 10px;
+    display: block;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+/* HERO */
+.hero {
+    padding: 40px 20px;
+    background: url('https://images.unsplash.com/photo-1518091043644-c1d4457512c6') no-repeat center/cover;
+}
+
+.hero h1 {
+    font-size: 30px;
+}
+
+.hero span {
+    color: gold;
+}
+
+.button {
+    display: block;
+    margin: 15px auto;
+    padding: 15px;
+    width: 80%;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.whatsapp {
+    background: #25D366;
+    color: white;
+}
+
+.vip {
+    background: linear-gradient(to right, green, orange, red);
+    color: white;
+}
+
+/* ABOUT */
+.about {
+    padding: 20px;
+}
+
+/* VIP MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+}
+
+.modal-content {
+    background: #1e293b;
+    padding: 20px;
+    margin: 50px auto;
+    width: 90%;
+    border-radius: 10px;
+}
+
+.option {
+    background: #334155;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.close {
+    color: red;
+    float: right;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#" class="vip-btn" onclick="openVIP()">👑 VIP</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>HELLO I'M <br><span>JOSHUA</span></h1>
+    <p>Your ultimate betting partner</p>
+
+    <a href="https://wa.me/2349137389192?text=I%20want%20to%20join%20Josh%20tips" class="button whatsapp">
+        💬 Join WhatsApp Channel
+    </a>
+
+    <a href="#" onclick="openVIP()" class="button vip">
+        👑 GET VIP ODDS
+    </a>
+</section>
+
+<section id="about" class="about">
+    <h2>About Me</h2>
+    <p>I’m Joshua, a professional betting analyst.</p>
+    <p>I provide daily football predictions and winning tips.</p>
+    <p>My goal is to help you make consistent profits.</p>
+    <p>Join my VIP for high odds and accurate games.</p>
+    <p>Let’s win together and grow your bankroll.</p>
+</section>
+
+<!-- VIP MODAL -->
+<div id="vipModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeVIP()">X</span>
+        <h2>Select VIP Plan</h2>
+
+        <div class="option" onclick="showPayment('I paid for 10 odds')">
+            10 Odds - ₦2,000
+        </div>
+
+        <div class="option" onclick="showPayment('I paid for 20 odds')">
+            20 Odds - ₦4,000
+        </div>
+
+        <div class="option" onclick="showPayment('I paid for 50 odds')">
+            50 Odds - ₦10,000
+        </div>
+
+        <div id="payment" style="display:none;">
+            <h3>Payment Details</h3>
+            <p>Name: Joshua</p>
+            <p>Bank: Opay</p>
+            <p>Account: 9137389192</p>
+
+            <a id="whatsappBtn" class="button whatsapp">
+                ✅ I have sent it
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function openVIP() {
+    document.getElementById("vipModal").style.display = "block";
+}
+
+function closeVIP() {
+    document.getElementById("vipModal").style.display = "none";
+}
+
+function showPayment(message) {
+    document.getElementById("payment").style.display = "block";
+
+    let whatsappLink = "https://wa.me/2349137389192?text=" + encodeURIComponent(message);
+    document.getElementById("whatsappBtn").href = whatsappLink;
+}
+</script>
+
+</body>
+</html>
